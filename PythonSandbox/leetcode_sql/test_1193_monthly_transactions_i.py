@@ -22,10 +22,7 @@ class TestMonthlyTransactions:
                 TO_CHAR(t.trans_date, 'YYYY-MM') AS month,
                 t.country,
                 COUNT(t.trans_date) AS trans_count,
-                COALESCE(
-                    COUNT(t.trans_date) FILTER (WHERE t.state = 'approved'),
-                    0
-                ) AS approved_count,
+                COUNT(t.trans_date) FILTER (WHERE t.state = 'approved') AS approved_count,
                 SUM(t.amount) AS trans_total_amount,
                 COALESCE(
                     SUM(t.amount) FILTER (WHERE t.state = 'approved'),
