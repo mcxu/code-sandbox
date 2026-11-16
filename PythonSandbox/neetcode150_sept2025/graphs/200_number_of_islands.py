@@ -7,7 +7,7 @@ class Solution:
         count = 0
         for y in range(len(grid)):
             for x in range(len(grid[0])):
-                if grid[y][x] == "1" and visited[y][x] == False:
+                if grid[y][x] == "1" and not visited[y][x]:
                     self.floodFill(grid, y, x, visited)
                     count += 1
         
