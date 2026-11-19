@@ -4,7 +4,11 @@ BST Construction
 References:
 https://www.journaldev.com/23086/binary-search-tree-bst-search-insert-remove
 """
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils.binary_tree_utils import BinaryTreeUtils as Utils
 
 class BST:
