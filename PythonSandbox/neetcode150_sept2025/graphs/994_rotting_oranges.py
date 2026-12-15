@@ -43,10 +43,7 @@ class Solution:
         expectedOutput = 4
         output = self.orangesRotting(grid)
         print("output: ", output)
-        if output == expectedOutput:
-            print("Test passed")
-        else:
-            print("Test failed")
+        assert output == expectedOutput
 
 if __name__ == "__main__":
     s = Solution()

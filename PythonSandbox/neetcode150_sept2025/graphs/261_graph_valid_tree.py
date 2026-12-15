@@ -21,7 +21,7 @@ class Solution:
         hasLoop = self.checkLoop(startNode, parent, adjList, visited, currPath)
         if hasLoop:
             return False
-
+        
         return len(visited) == n
 
     # dfs; True if there is a loop, False otherwise

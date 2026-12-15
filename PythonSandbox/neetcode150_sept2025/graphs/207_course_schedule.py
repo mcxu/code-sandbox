@@ -1,15 +1,14 @@
+# https://leetcode.com/problems/course-schedule/description/
+
 from typing import List
 from collections import defaultdict
 
-"""
-https://leetcode.com/problems/course-schedule/description/
-
-Let V be the number of courses and E is the number of prerequisites.
-Time complexity: O(V + E)
-Space complexity: O(V + E)
-"""
-
 class Solution:
+    """
+    Let V be the number of courses, E be the number of prerequisites.
+    Time complexity: O(V + E)
+    Space complexity: O(V + E)
+    """
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
         if not numCourses or not prerequisites:
             return True
@@ -19,10 +18,10 @@ class Solution:
         visited = set()
 
         for course in range(numCourses):
-            print("course: ", course)
+            #print("course: ", course)
             currPath = set()
             cycleExists = self.checkCycle(course, adjList, visited, currPath)
-            print("cycleExists: ", cycleExists)
+            #print("cycleExists: ", cycleExists)
             if cycleExists:
                 return False # cycle detected in node
 
@@ -38,14 +37,13 @@ class Solution:
         currPath.add(node)
 
         for prereq in adjList[node]:
-            print("prereq: ", prereq)
+            #print("prereq: ", prereq)
             cycleExists = self.checkCycle(prereq, adjList, visited, currPath)
             if cycleExists:
                 return True # cycle detected in neighbor
         
         currPath.remove(node)
         visited.add(node) # means node and its prerequisites are fully traversed and no cycle detected
-
         return False
 
     def buildAdjList(self, edges) -> {}: 
@@ -70,4 +68,4 @@ class Solution:
 if __name__ == "__main__":
     s = Solution()
     s.test1()
-    # s.test2()
+    #s.test2()
