@@ -18,21 +18,21 @@ class Solution:
 
         return stack
 
-    def topoDFS(self, adjList, currNode, stack, visited, currPath) -> bool:
-        if currNode in currPath:
+    def topoDFS(self, adjList, node, stack, visited, currPath) -> bool:
+        if node in currPath:
             return True
-        if currNode in visited:
+        if node in visited:
             return False
 
-        currPath.add(currNode)
-        for connection in adjList[currNode]:
+        currPath.add(node)
+        for connection in adjList[node]:
             cycleExists = self.topoDFS(adjList, connection, stack, visited, currPath)
             if cycleExists:
                 return True
 
-        currPath.remove(currNode)
-        visited.add(currNode)
-        stack.append(currNode)
+        currPath.remove(node)
+        visited.add(node)
+        stack.append(node)
         return False
         
     def buildAdjList(self, edges):
